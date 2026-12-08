@@ -1,8 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterAll, afterEach, beforeAll } from "vitest";
+import { server } from "@/mocks/server";
 
-afterEach(() => cleanup());
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
+afterEach(() => {
+  cleanup();
+  server.resetHandlers();
+  localStorage.clear();
+});
+afterAll(() => server.close());
 
 // jsdom has no showModal/close yet, a tiny stand-in is enough for our dialog
 if (!HTMLDialogElement.prototype.showModal) {
