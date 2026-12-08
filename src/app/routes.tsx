@@ -59,7 +59,18 @@ export const routes: RouteObject[] = [
                   },
                 ],
               },
-              { element: <RequireAdmin />, children: [] },
+              {
+                element: <RequireAdmin />,
+                children: [
+                  {
+                    path: "/admin/questions",
+                    lazy: page(
+                      () =>
+                        import("@/features/admin-questions/QuestionBankPage"),
+                    ),
+                  },
+                ],
+              },
               { path: "*", element: <NotFound /> },
             ],
           },
