@@ -12,6 +12,7 @@ import { TextField } from "@/shared/components/TextField";
 import { formatDate } from "@/shared/lib/format";
 import { useDebouncedValue } from "@/shared/lib/useDebouncedValue";
 import { useAdminQuestions } from "./api";
+import { TableScroll } from "@/shared/components/TableScroll";
 
 const PAGE_SIZE = 10;
 
@@ -153,8 +154,9 @@ export default function QuestionBankPage() {
               Showing {from}–{to} of {data.total}
               {query.isFetching && " · updating…"}
             </p>
-            <div
-              className={`overflow-x-auto rounded-xl border border-slate-200 bg-white ${query.isPlaceholderData ? "opacity-60" : ""}`}
+            <TableScroll
+              label="Questions"
+              className={query.isPlaceholderData ? "opacity-60" : ""}
             >
               <table className="w-full min-w-[40rem] text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
@@ -198,7 +200,7 @@ export default function QuestionBankPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <nav
               aria-label="Pagination"
               className="mt-3 flex items-center justify-between gap-2"

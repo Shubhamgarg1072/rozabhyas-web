@@ -10,6 +10,7 @@ import {
 } from "@/shared/components/States";
 import { formatDuration, formatScore } from "@/shared/lib/format";
 import { useResult } from "./api";
+import { TableScroll } from "@/shared/components/TableScroll";
 
 type Filter = "all" | "wrong" | "skipped";
 const filters: { value: Filter; label: string }[] = [
@@ -82,7 +83,7 @@ export default function ResultPage() {
         >
           Subject-wise
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <TableScroll label="Subject-wise scores">
           <table className="w-full text-left text-sm">
             <thead className="bg-slate-50 text-slate-600">
               <tr>
@@ -119,7 +120,7 @@ export default function ResultPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </section>
 
       <section aria-labelledby="review-heading" className="mt-8">
