@@ -50,7 +50,15 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/main.tsx"],
+      // src/mocks is the stand-in backend, replaced by the real api
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/test/**",
+        "src/mocks/**",
+        "src/main.tsx",
+      ],
+      // CI fails if coverage drops below these (current: ~94 / 87 / 90 / 95)
+      thresholds: { statements: 90, branches: 85, functions: 85, lines: 90 },
     },
   },
 });
