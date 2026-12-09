@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, NavLink, Outlet } from "react-router";
 import { useAuthStore } from "@/features/auth/authStore";
-import { signOut } from "@/features/auth/session";
+import { signOut } from "./session";
 import { Button } from "@/shared/components/Button";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>

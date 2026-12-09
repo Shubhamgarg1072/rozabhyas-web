@@ -53,7 +53,10 @@ so a retry after a network error is safe.
 - features import from `api/` and `shared/`; using another feature's file is fine when it
   is clearly shared (the dashboard uses `mock-exam/api` and `MockCard`), but not page internals
 - `shared/` has no business logic and never imports from features
-- `app/` wires routes, layout and providers
+- `app/` wires routes, layout and providers, and owns anything that spans features
+  (sign-out clears both the auth session and in-progress exam answers, so it lives in `app/session.ts`)
+- feature dependencies point one way, towards the core `auth` (who is logged in) and `exams`
+  (the exam list); `auth` and `exams` import no other feature
 
 ## Performance
 
