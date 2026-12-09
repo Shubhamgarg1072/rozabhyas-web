@@ -5,7 +5,7 @@ import "./index.css";
 import { App } from "@/app/App";
 import { createQueryClient } from "@/app/queryClient";
 import { routes } from "@/app/routes";
-import { connectAuth } from "@/features/auth/session";
+import { connectAuth } from "@/app/session";
 
 async function enableMocks() {
   // literal check + dynamic import so msw is dropped from the production bundle

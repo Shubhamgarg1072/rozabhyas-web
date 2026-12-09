@@ -208,10 +208,11 @@ outside the main layout so there are fewer ways to leave a test by accident.
 │   │   ├── App.tsx               # providers (Query client, router)
 │   │   ├── Layout.tsx            # header, nav, skip link, main landmark
 │   │   ├── routes.tsx            # route tree, guards, lazy pages
+│   │   ├── session.ts            # sign-out and auth wiring for the api client (spans features)
 │   │   ├── queryClient.ts        # Query defaults (staleTime, retry rules)
 │   │   └── RouteError.tsx        # route error and 404 screens
 │   ├── features/
-│   │   ├── auth/                 # LoginPage, authStore, guards, session wiring, api
+│   │   ├── auth/                 # LoginPage, authStore, guards, api
 │   │   ├── onboarding/           # OnboardingPage, zod schema (+ tests), api
 │   │   ├── dashboard/            # DashboardPage
 │   │   ├── exams/                # exam list query

@@ -4,7 +4,7 @@ import { App } from "@/app/App";
 import { createQueryClient } from "@/app/queryClient";
 import { routes } from "@/app/routes";
 import { useAuthStore } from "@/features/auth/authStore";
-import { connectAuth } from "@/features/auth/session";
+import { connectAuth } from "@/app/session";
 import { useAttemptStore } from "@/features/mock-exam/attemptStore";
 
 // the real routes + providers on a memory router, api answered by msw
