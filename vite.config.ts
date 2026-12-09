@@ -9,6 +9,39 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // libraries change rarely: own chunks stay cached across app deploys
+        codeSplitting: {
+          groups: [
+            {
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 4,
+            },
+            {
+              name: "router",
+              test: /node_modules[\\/]react-router[\\/]/,
+              priority: 3,
+            },
+            {
+              name: "query",
+              test: /node_modules[\\/]@tanstack[\\/]/,
+              priority: 2,
+            },
+            { name: "zod", test: /node_modules[\\/]zod[\\/]/, priority: 1 },
+            {
+              // only the login and onboarding pages load this
+              name: "forms",
+              test: /node_modules[\\/](react-hook-form|@hookform)[\\/]/,
+              priority: 1,
+            },
+          ],
+        },
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     env: { VITE_API_BASE_URL: "http://localhost/api" },

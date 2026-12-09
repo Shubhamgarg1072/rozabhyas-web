@@ -443,6 +443,10 @@ Two things to set up on the host:
 
 - Every page is a lazy route chunk; the exam screen chunk is about 7 kB
 - MSW and the seed data are behind a dynamic import and not in the production build
+- Libraries are split into their own chunks (`react`, `router`, `query`, `zod`, `forms`), set in
+  `vite.config.ts`. App code at startup is about 12 kB, so a deploy that only changes app code
+  doesn't make users re-download about 135 kB (gzipped) of libraries. `forms` (React Hook Form)
+  loads only on the login and onboarding pages
 - The timer lives in its own `TimerBar` component, so only it re-renders every second
 - `QuestionPalette` is memoised and gets stable props
 - Admin search is debounced (300 ms) and uses `keepPreviousData`, so paging doesn't flash
