@@ -233,7 +233,9 @@ outside the main layout so there are fewer ways to leave a test by accident.
 │   └── test/
 │       ├── setup.ts              # jest-dom, MSW server lifecycle
 │       ├── renderApp.tsx         # renders the real router for integration tests
-│       └── journey.test.tsx      # integration tests through real routes
+│       ├── helpers.ts            # shared test steps (log in, mark onboarded)
+│       ├── journey.test.tsx      # integration tests through real routes
+│       └── screenStates.test.tsx # loading/error/empty states, session expiry, 404
 ├── .env.development / .env.production / .env.example
 ├── lighthouserc.json             # Lighthouse CI score minimums and size budgets
 ├── playwright.config.ts
