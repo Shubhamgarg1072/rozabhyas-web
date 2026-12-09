@@ -390,11 +390,15 @@ real URLs, real status codes.
 
 ## Testing
 
-| Level       | What is covered                                                                                                                                                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit        | API client (envelope, token, errors, invalid response, 401, network failure), formatters, onboarding schema, attempt store, timer hook (fake timers), question palette                                                          |
-| Integration | Full student journey through the real routes with MSW in Node: login validation, onboarding, a sectional mock with q1 right and q2 wrong (score 0.75 / 5); admin filtering and pagination; students blocked from the admin page |
-| E2E         | Playwright on desktop Chrome and Pixel 7, including a page reload in the middle of an exam, plus axe accessibility scans of every screen                                                                                        |
+| Level       | What is covered                                                                                                                                                                                                                                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit        | API client (envelope, token, errors, invalid response, 401, network failure), query retry rule, formatters, onboarding schema, attempt store, timer hook and timer warnings (fake timers), question palette, route error screen                                                                                                      |
+| Integration | Full student journey through the real routes with MSW in Node: login validation, onboarding, a sectional mock with q1 right and q2 wrong (score 0.75 / 5); admin filtering and pagination; students blocked from the admin page; mock list loading, error with retry, and empty states; logout on an expired session (401); 404 page |
+| E2E         | Playwright on desktop Chrome and Pixel 7, including a page reload in the middle of an exam, plus axe accessibility scans of every screen                                                                                                                                                                                             |
+
+`npm run test:coverage` fails if coverage drops below 90% statements and lines, 85% branches
+and functions (set in `vite.config.ts`). `src/mocks/` is left out: it is the stand-in backend
+that the real API replaces.
 
 ```bash
 npm test

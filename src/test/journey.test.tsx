@@ -1,13 +1,8 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { logIn } from "./helpers";
 import { renderApp } from "./renderApp";
-
-async function logIn(user: ReturnType<typeof userEvent.setup>, email: string) {
-  await user.type(await screen.findByLabelText("Email"), email);
-  await user.type(screen.getByLabelText("Password"), "secret123");
-  await user.click(screen.getByRole("button", { name: "Log in" }));
-}
 
 describe("student journey", () => {
   it("logs in, onboards, takes a sectional mock and sees the score", async () => {
