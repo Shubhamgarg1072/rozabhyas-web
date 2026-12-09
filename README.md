@@ -37,7 +37,7 @@ mock backend (MSW), and is ready to point at a real API with one env change.
 - [Accessibility](#accessibility)
 - [Troubleshooting](#troubleshooting)
 - [Known limitations and roadmap](#known-limitations-and-roadmap)
-- [Contributing](#contributing)
+- [Git workflow and contributing](#git-workflow-and-contributing)
 - [Further reading](#further-reading)
 
 ---
@@ -525,15 +525,42 @@ Possible next steps:
 
 ---
 
-## Contributing
+## Git workflow and contributing
 
-1. Create a branch from `main`: `git checkout -b feature/<short-name>`
-2. Make your change, following the [folder rules](#project-structure)
+Every change goes through a short-lived branch and a pull request. `main` is protected: it only
+accepts merges from pull requests whose CI jobs (`checks`, `e2e`, `lighthouse`) have passed.
+
+**Branches** are named by the kind of change:
+
+| Prefix                   | For                                | Example                        |
+| ------------------------ | ---------------------------------- | ------------------------------ |
+| `feature/`               | new user-facing functionality      | `feature/mock-exam`            |
+| `fix/`                   | bug fixes                          | `fix/timer-skew`               |
+| `perf/`                  | performance                        | `perf/vendor-chunks`           |
+| `test/`                  | tests only                         | `test/coverage-and-thresholds` |
+| `refactor/`              | code changes without new behaviour | `refactor/app-session-wiring`  |
+| `docs/`, `ci/`, `chore/` | docs, pipeline, tooling            | `docs/git-workflow`            |
+
+**Commits** follow [Conventional Commits](https://www.conventionalcommits.org):
+`type(scope): what changed`, e.g. `fix(a11y): make scrollable tables keyboard-focusable`.
+
+**Steps**
+
+1. Branch from an up-to-date `main`: `git checkout -b feature/<short-name>`
+2. Make the change, following the [folder rules](#project-structure)
 3. Before pushing, run:
    ```bash
-   npm run format && npm run lint && npm run typecheck && npm test
+   npm run format && npm run lint && npm run typecheck && npm run test:coverage
    ```
-4. Open a pull request; the template has a short checklist and CI must pass
+4. Open a pull request. Fill in the template (what, how to test, checklist)
+5. Merge with a merge commit once CI passes; the branch is deleted after merging
+
+**History note.** This repository's history was rebuilt on 2026-12-09 so that each feature
+lands through its own pull request. PRs #1–#12 were recreated that day from the original
+commits, which keep their original dates (2026-12-04 to 2026-12-09); each of those PRs names the
+commit it came from. PRs #10–#12 had first been merged as pull requests, after CI passed, in the
+original repository, which is archived. From PR #13 on, pull requests were opened as the work
+was done.
 
 ---
 
