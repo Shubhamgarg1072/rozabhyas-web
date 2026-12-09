@@ -193,7 +193,8 @@ outside the main layout so there are fewer ways to leave a test by accident.
 ├── docs/
 │   └── decisions.md              # why things are built the way they are
 ├── e2e/
-│   └── journey.spec.ts           # Playwright: full student journey incl. reload mid-exam
+│   ├── journey.spec.ts           # Playwright: full student journey incl. reload mid-exam
+│   └── a11y.spec.ts              # Playwright + axe: accessibility scan of every screen
 ├── public/
 │   └── mockServiceWorker.js      # MSW service worker (dev only)
 ├── src/
@@ -219,7 +220,7 @@ outside the main layout so there are fewer ways to leave a test by accident.
 │   │   │                         # useMockTimer, attemptStore (+ tests), api
 │   │   └── admin-questions/      # QuestionBankPage, api
 │   ├── shared/
-│   │   ├── components/           # Button, TextField, PageHeader, loading/empty/error states
+│   │   ├── components/           # Button, TextField, PageHeader, TableScroll, loading/empty/error states
 │   │   └── lib/                  # formatters (+ tests), useDebouncedValue
 │   ├── mocks/
 │   │   ├── handlers.ts           # MSW request handlers, server-side scoring
@@ -392,7 +393,7 @@ real URLs, real status codes.
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unit        | API client (envelope, token, errors, invalid response, 401, network failure), formatters, onboarding schema, attempt store, timer hook (fake timers), question palette                                                          |
 | Integration | Full student journey through the real routes with MSW in Node: login validation, onboarding, a sectional mock with q1 right and q2 wrong (score 0.75 / 5); admin filtering and pagination; students blocked from the admin page |
-| E2E         | Playwright on desktop Chrome and Pixel 7, including a page reload in the middle of an exam                                                                                                                                      |
+| E2E         | Playwright on desktop Chrome and Pixel 7, including a page reload in the middle of an exam, plus axe accessibility scans of every screen                                                                                        |
 
 ```bash
 npm test
@@ -458,7 +459,11 @@ Two things to set up on the host:
 - `aria-live` announcements at 5 minutes and 1 minute left
 - Native `<dialog>` for the submit confirmation
 - 44 px minimum touch targets
+- Wide tables scroll inside a labelled, keyboard-focusable region (`TableScroll`)
 - `eslint-plugin-jsx-a11y` in lint
+- Automated [axe](https://github.com/dequelabs/axe-core) checks in Playwright (`e2e/a11y.spec.ts`):
+  every screen, including error, empty and dialog states, must have no serious or critical
+  WCAG 2.1 A/AA violations on desktop and mobile
 
 ---
 
