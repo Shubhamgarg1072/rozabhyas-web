@@ -41,10 +41,36 @@ export const routes: RouteObject[] = [
                       () => import("@/features/dashboard/DashboardPage"),
                     ),
                   },
+                  {
+                    path: "/mocks",
+                    lazy: page(
+                      () => import("@/features/mock-exam/MockListPage"),
+                    ),
+                  },
+                  {
+                    path: "/mocks/:mockId",
+                    lazy: page(
+                      () => import("@/features/mock-exam/InstructionsPage"),
+                    ),
+                  },
+                  {
+                    path: "/results/:sessionId",
+                    lazy: page(() => import("@/features/mock-exam/ResultPage")),
+                  },
                 ],
               },
               { element: <RequireAdmin />, children: [] },
               { path: "*", element: <NotFound /> },
+            ],
+          },
+          {
+            // exam screen has no main nav, fewer ways to leave by accident
+            element: <RequireOnboarding />,
+            children: [
+              {
+                path: "/mocks/:mockId/attempt",
+                lazy: page(() => import("@/features/mock-exam/ExamPage")),
+              },
             ],
           },
         ],
