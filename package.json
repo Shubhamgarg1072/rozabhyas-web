@@ -13,7 +13,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "lighthouse": "npm run build && npx --yes @lhci/cli@0.16.1 autorun"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

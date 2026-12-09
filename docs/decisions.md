@@ -71,6 +71,17 @@ so a retry after a network error is safe.
 - Admin search is debounced (300 ms) and uses `keepPreviousData`, so paging doesn't flash
 - No retries on 4xx, a 30 s default `staleTime`, and the exam list is cached for the session
 
+## Assets and loading
+
+- No images or web fonts: the only asset is an SVG favicon and the UI uses the system font stack,
+  so there is nothing to download before text shows
+- Tailwind generates only the classes the code uses (22 kB CSS, 5 kB gzipped)
+- File names carry a content hash, so hosts can cache JS and CSS for a year and a deploy only
+  replaces what changed
+- Lighthouse CI checks the production build on a throttled mobile profile in every PR: performance,
+  accessibility, best practices and SEO must stay at 90–95+, total JavaScript under 175 kB and the
+  whole page under 245 kB. Current: 100 in all four, 159 kB JS, 166 kB in total
+
 ## Accessibility
 
 Skip link, labelled landmarks, real radio inputs for options, `aria-describedby`
