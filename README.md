@@ -529,7 +529,7 @@ Possible next steps:
 
 ## Git workflow and contributing
 
-Every change goes through a short-lived branch and a pull request. `main` is protected: it only
+Every change goes through its own branch and a pull request. `main` is protected: it only
 accepts merges from pull requests whose CI jobs (`checks`, `e2e`, `lighthouse`) have passed.
 
 **Branches** are named by the kind of change:
@@ -555,7 +555,8 @@ accepts merges from pull requests whose CI jobs (`checks`, `e2e`, `lighthouse`) 
    npm run format && npm run lint && npm run typecheck && npm run test:coverage
    ```
 4. Open a pull request. Fill in the template (what, how to test, checklist)
-5. Merge with a merge commit once CI passes; the branch is deleted after merging
+5. Merge with a merge commit once CI passes. Merged branches are kept, so each feature's branch
+   stays visible next to its pull request; do not commit to a branch after it is merged
 
 **History note.** This repository's history was rebuilt on 2026-12-09 so that each feature
 lands through its own pull request. PRs #1–#12 were recreated that day from the original
