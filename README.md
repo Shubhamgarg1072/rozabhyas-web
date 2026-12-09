@@ -196,7 +196,8 @@ outside the main layout so there are fewer ways to leave a test by accident.
 │   ├── journey.spec.ts           # Playwright: full student journey incl. reload mid-exam
 │   └── a11y.spec.ts              # Playwright + axe: accessibility scan of every screen
 ├── public/
-│   └── mockServiceWorker.js      # MSW service worker (dev only)
+│   ├── mockServiceWorker.js      # MSW service worker (dev only)
+│   └── robots.txt
 ├── src/
 │   ├── main.tsx                  # entry: starts MSW in dev if enabled, mounts the app
 │   ├── index.css                 # Tailwind entry and theme
@@ -234,6 +235,7 @@ outside the main layout so there are fewer ways to leave a test by accident.
 │       ├── renderApp.tsx         # renders the real router for integration tests
 │       └── journey.test.tsx      # integration tests through real routes
 ├── .env.development / .env.production / .env.example
+├── lighthouserc.json             # Lighthouse CI score minimums and size budgets
 ├── playwright.config.ts
 ├── vite.config.ts                # Vite + Vitest config, `@/` path alias
 └── eslint.config.js
@@ -373,18 +375,19 @@ real URLs, real status codes.
 
 ## Scripts
 
-| Script                  | What it does                                   |
-| ----------------------- | ---------------------------------------------- |
-| `npm run dev`           | Dev server on port 5173, MSW mock API on       |
-| `npm run build`         | Typecheck and production build to `dist/`      |
-| `npm run preview`       | Serve the production build locally             |
-| `npm run lint`          | ESLint                                         |
-| `npm run format`        | Prettier, write changes                        |
-| `npm run format:check`  | Prettier, check only (used in CI)              |
-| `npm run typecheck`     | `tsc -b`                                       |
-| `npm test`              | Unit and integration tests (Vitest)            |
-| `npm run test:coverage` | Tests with a v8 coverage report in `coverage/` |
-| `npm run e2e`           | Playwright, desktop and mobile Chrome          |
+| Script                  | What it does                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `npm run dev`           | Dev server on port 5173, MSW mock API on                                                 |
+| `npm run build`         | Typecheck and production build to `dist/`                                                |
+| `npm run preview`       | Serve the production build locally                                                       |
+| `npm run lint`          | ESLint                                                                                   |
+| `npm run format`        | Prettier, write changes                                                                  |
+| `npm run format:check`  | Prettier, check only (used in CI)                                                        |
+| `npm run typecheck`     | `tsc -b`                                                                                 |
+| `npm test`              | Unit and integration tests (Vitest)                                                      |
+| `npm run test:coverage` | Tests with a v8 coverage report in `coverage/`                                           |
+| `npm run e2e`           | Playwright, desktop and mobile Chrome                                                    |
+| `npm run lighthouse`    | Production build + Lighthouse CI (mobile), fails below the limits in `lighthouserc.json` |
 
 ---
 
@@ -420,6 +423,10 @@ and Vite allows only one per project.
    (coverage is uploaded as an artifact)
 2. **e2e** (after checks pass): installs Chromium and runs Playwright
    (the report is uploaded if it fails)
+3. **lighthouse** (after checks pass): builds for production and runs Lighthouse CI on a
+   throttled mobile profile. Fails if performance, accessibility, best practices or SEO drop
+   below their minimums, or if the JavaScript or page size goes over budget (see
+   `lighthouserc.json`). The reports are uploaded as an artifact
 
 Pull requests use the template in `.github/pull_request_template.md`.
 
@@ -446,6 +453,12 @@ Two things to set up on the host:
 
 ## Performance
 
+Lighthouse on the production build, mobile profile (checked in CI on every PR):
+
+| Performance | Accessibility | Best practices | SEO | JavaScript | Total page |
+| ----------- | ------------- | -------------- | --- | ---------- | ---------- |
+| 100         | 100           | 100            | 100 | 159 kB     | 166 kB     |
+
 - Every page is a lazy route chunk; the exam screen chunk is about 7 kB
 - MSW and the seed data are behind a dynamic import and not in the production build
 - Libraries are split into their own chunks (`react`, `router`, `query`, `zod`, `forms`), set in
@@ -456,6 +469,7 @@ Two things to set up on the host:
 - `QuestionPalette` is memoised and gets stable props
 - Admin search is debounced (300 ms) and uses `keepPreviousData`, so paging doesn't flash
 - No retries on 4xx, a 30 s default `staleTime`, and the exam list is cached for the session
+- No images or web fonts (SVG favicon, system fonts); content-hashed file names for long caching
 
 ---
 
